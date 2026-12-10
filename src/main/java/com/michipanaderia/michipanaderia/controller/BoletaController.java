@@ -36,7 +36,7 @@ public class BoletaController {
         return ResponseEntity.ok(boletaService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar boleta por ID", description = "Devuelve una boleta segÃºn su identificador")
+    @Operation(summary = "Buscar boleta por ID", description = "Devuelve una boleta según su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<BoletaDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(boletaService.buscarPorId(id));
@@ -48,19 +48,19 @@ public class BoletaController {
         return ResponseEntity.ok(boletaService.buscarPorUsuario(idUsuario));
     }
 
-    @Operation(summary = "Crear boleta", description = "Registra una boleta nueva, valida que el nÃºmero no se repita y que el usuario y el local existan")
+    @Operation(summary = "Crear boleta", description = "Registra una boleta nueva, valida que el número no se repita y que el usuario y el local existan")
     @PostMapping
     public ResponseEntity<Boleta> guardar(@Valid @RequestBody Boleta boleta) {
         return ResponseEntity.status(HttpStatus.CREATED).body(boletaService.guardarBoleta(boleta));
     }
 
-    @Operation(summary = "Actualizar boleta", description = "Modifica solo los campos que se envÃ­an")
+    @Operation(summary = "Actualizar boleta", description = "Modifica solo los campos que se envían")
     @PutMapping("/{id}")
     public ResponseEntity<Boleta> actualizar(@PathVariable Integer id, @RequestBody Boleta boleta) {
         return ResponseEntity.ok(boletaService.actualizarBoletas(id, boleta));
     }
 
-    @Operation(summary = "Eliminar boleta", description = "Elimina una boleta segÃºn su identificador")
+    @Operation(summary = "Eliminar boleta", description = "Elimina una boleta según su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(boletaService.eliminar(id));

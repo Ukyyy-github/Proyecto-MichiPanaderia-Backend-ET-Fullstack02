@@ -36,31 +36,31 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar producto por ID", description = "Devuelve un producto segÃºn su identificador")
+    @Operation(summary = "Buscar producto por ID", description = "Devuelve un producto según su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<ProductoDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(productoService.buscarPorId(id));
     }
 
-    @Operation(summary = "Buscar productos por categorÃ­a", description = "Devuelve los productos que pertenecen a una categorÃ­a")
+    @Operation(summary = "Buscar productos por categoría", description = "Devuelve los productos que pertenecen a una categoría")
     @GetMapping("/categoria/{idCategoria}")
     public ResponseEntity<List<ProductoDTO>> buscarPorCategoria(@PathVariable Integer idCategoria) {
         return ResponseEntity.ok(productoService.buscarPorCategoria(idCategoria));
     }
 
-    @Operation(summary = "Crear producto", description = "Registra un producto nuevo, valida que la categorÃ­a exista")
+    @Operation(summary = "Crear producto", description = "Registra un producto nuevo, valida que la categoría exista")
     @PostMapping
     public ResponseEntity<Producto> guardar(@Valid @RequestBody Producto producto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(productoService.guardarProducto(producto));
     }
 
-    @Operation(summary = "Actualizar producto", description = "Modifica solo los campos que se envÃ­an")
+    @Operation(summary = "Actualizar producto", description = "Modifica solo los campos que se envían")
     @PutMapping("/{id}")
     public ResponseEntity<Producto> actualizar(@PathVariable Integer id, @RequestBody Producto producto) {
         return ResponseEntity.ok(productoService.actualizarProductos(id, producto));
     }
 
-    @Operation(summary = "Eliminar producto", description = "Elimina un producto segÃºn su identificador")
+    @Operation(summary = "Eliminar producto", description = "Elimina un producto según su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(productoService.eliminar(id));

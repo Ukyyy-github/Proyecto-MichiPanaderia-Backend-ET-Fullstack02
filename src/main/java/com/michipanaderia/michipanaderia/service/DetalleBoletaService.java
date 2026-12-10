@@ -75,6 +75,9 @@ public class DetalleBoletaService {
         DetalleBoleta dtl = detalleBoletaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("¡Detalle no existe en los registros!"));
         if (detalle.getCantidad() != null) {
+            if (detalle.getCantidad() < 1) {
+                throw new RuntimeException("¡La cantidad debe ser mayor a 0!");
+            }
             Producto producto = dtl.getProducto();
             int diferencia = detalle.getCantidad() - dtl.getCantidad();
             if (diferencia > 0 && producto.getStock() < diferencia) {

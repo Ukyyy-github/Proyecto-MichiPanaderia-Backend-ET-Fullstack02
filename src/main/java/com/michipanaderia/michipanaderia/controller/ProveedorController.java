@@ -36,7 +36,7 @@ public class ProveedorController {
         return ResponseEntity.ok(proveedorService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar proveedor por ID", description = "Devuelve un proveedor segÃºn su identificador")
+    @Operation(summary = "Buscar proveedor por ID", description = "Devuelve un proveedor según su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<ProveedorDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(proveedorService.buscarPorId(id));
@@ -54,7 +54,7 @@ public class ProveedorController {
         return ResponseEntity.ok(proveedorService.actualizarProveedores(id, proveedor));
     }
 
-    @Operation(summary = "Eliminar proveedor", description = "Elimina un proveedor segÃºn su identificador")
+    @Operation(summary = "Eliminar proveedor", description = "Elimina un proveedor según su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(proveedorService.eliminar(id));

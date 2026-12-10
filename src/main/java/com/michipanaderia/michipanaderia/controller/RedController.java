@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/redes")
-@Tag(name = "Red social", description = "CRUD de redes sociales de la panaderÃ­a")
+@Tag(name = "Red social", description = "CRUD de redes sociales de la panadería")
 public class RedController {
 
     @Autowired
@@ -36,7 +36,7 @@ public class RedController {
         return ResponseEntity.ok(redService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar red por ID", description = "Devuelve una red social segÃºn su identificador")
+    @Operation(summary = "Buscar red por ID", description = "Devuelve una red social según su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<RedDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(redService.buscarPorId(id));
@@ -54,7 +54,7 @@ public class RedController {
         return ResponseEntity.ok(redService.actualizarRedes(id, red));
     }
 
-    @Operation(summary = "Eliminar red", description = "Elimina una red social segÃºn su identificador")
+    @Operation(summary = "Eliminar red", description = "Elimina una red social según su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(redService.eliminar(id));
