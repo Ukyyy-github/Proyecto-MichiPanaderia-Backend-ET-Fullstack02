@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/detalles-boleta")
-@Tag(name = "Detalle de boleta", description = "CRUD de las lÃ­neas de cada boleta")
+@Tag(name = "Detalle de boleta", description = "CRUD de las líneas de cada boleta")
 public class DetalleBoletaController {
 
     @Autowired
@@ -36,31 +36,31 @@ public class DetalleBoletaController {
         return ResponseEntity.ok(detalleBoletaService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar detalle por ID", description = "Devuelve un detalle segÃºn su identificador")
+    @Operation(summary = "Buscar detalle por ID", description = "Devuelve un detalle según su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<DetalleBoletaDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(detalleBoletaService.buscarPorId(id));
     }
 
-    @Operation(summary = "Buscar detalles por boleta", description = "Devuelve todas las lÃ­neas de una boleta")
+    @Operation(summary = "Buscar detalles por boleta", description = "Devuelve todas las líneas de una boleta")
     @GetMapping("/boleta/{idBoleta}")
     public ResponseEntity<List<DetalleBoletaDTO>> buscarPorBoleta(@PathVariable Integer idBoleta) {
         return ResponseEntity.ok(detalleBoletaService.buscarPorBoleta(idBoleta));
     }
 
-    @Operation(summary = "Agregar detalle a una boleta", description = "Toma el precio desde el producto, calcula el subtotal de la lÃ­nea y descuenta el stock")
+    @Operation(summary = "Agregar detalle a una boleta", description = "Toma el precio desde el producto, calcula el subtotal de la línea y descuenta el stock")
     @PostMapping
     public ResponseEntity<DetalleBoleta> guardar(@Valid @RequestBody DetalleBoleta detalle) {
         return ResponseEntity.status(HttpStatus.CREATED).body(detalleBoletaService.guardarDetalle(detalle));
     }
 
-    @Operation(summary = "Actualizar cantidad de un detalle", description = "Recalcula el subtotal y ajusta el stock segÃºn la diferencia")
+    @Operation(summary = "Actualizar cantidad de un detalle", description = "Recalcula el subtotal y ajusta el stock según la diferencia")
     @PutMapping("/{id}")
     public ResponseEntity<DetalleBoleta> actualizar(@PathVariable Integer id, @RequestBody DetalleBoleta detalle) {
         return ResponseEntity.ok(detalleBoletaService.actualizarDetalles(id, detalle));
     }
 
-    @Operation(summary = "Eliminar detalle", description = "Elimina la lÃ­nea y devuelve la cantidad al stock del producto")
+    @Operation(summary = "Eliminar detalle", description = "Elimina la línea y devuelve la cantidad al stock del producto")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(detalleBoletaService.eliminar(id));

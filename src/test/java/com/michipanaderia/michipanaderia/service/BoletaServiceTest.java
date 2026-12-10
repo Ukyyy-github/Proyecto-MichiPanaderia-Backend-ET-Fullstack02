@@ -1,6 +1,7 @@
 package com.michipanaderia.michipanaderia.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -102,11 +103,23 @@ class BoletaServiceTest {
         when(localRepository.findById(1)).thenReturn(Optional.of(local));
         when(boletaRepository.save(any(Boleta.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Boleta guardada = boletaService.guardarBoleta(boleta);
+        // El cliente solo envía los ids; el servicio debe reemplazarlos por las entidades de la base
+        Usuario soloIdUsuario = new Usuario();
+        soloIdUsuario.setId(1);
+        Local soloIdLocal = new Local();
+        soloIdLocal.setId(1);
+        Boleta nueva = new Boleta();
+        nueva.setNumeroBoleta("B-0001");
+        nueva.setUsuario(soloIdUsuario);
+        nueva.setLocal(soloIdLocal);
 
+        Boleta guardada = boletaService.guardarBoleta(nueva);
+
+        assertSame(usuario, guardada.getUsuario());
+        assertSame(local, guardada.getLocal());
         assertEquals("Ana", guardada.getUsuario().getNombre());
         assertEquals("Michi Centro", guardada.getLocal().getNombre());
-        verify(boletaRepository).save(boleta);
+        verify(boletaRepository).save(nueva);
     }
 
     @Test

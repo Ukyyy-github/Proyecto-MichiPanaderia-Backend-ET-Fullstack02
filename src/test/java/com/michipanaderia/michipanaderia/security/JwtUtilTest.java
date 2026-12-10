@@ -51,9 +51,15 @@ class JwtUtilTest {
 
     @Test
     void tokenAlterado_noEsValido() {
-        String token = jwtUtil.generarAccessToken("ana@correo.cl", "ROLE_CLIENTE");
+        String tokenCliente = jwtUtil.generarAccessToken("ana@correo.cl", "ROLE_CLIENTE");
+        String tokenAdmin = jwtUtil.generarAccessToken("ana@correo.cl", "ROLE_ADMIN");
 
-        assertFalse(jwtUtil.validarToken(token + "abc"));
+        // Se conserva la firma original pero se cambia el payload por el de un token con rol de administrador
+        String[] cliente = tokenCliente.split("\\.");
+        String[] admin = tokenAdmin.split("\\.");
+        String tokenManipulado = cliente[0] + "." + admin[1] + "." + cliente[2];
+
+        assertFalse(jwtUtil.validarToken(tokenManipulado));
     }
 
     @Test

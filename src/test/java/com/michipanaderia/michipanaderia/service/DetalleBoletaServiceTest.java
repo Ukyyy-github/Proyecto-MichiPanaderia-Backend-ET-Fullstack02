@@ -1,6 +1,7 @@
 package com.michipanaderia.michipanaderia.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -68,8 +69,20 @@ class DetalleBoletaServiceTest {
         when(productoRepository.findById(1)).thenReturn(Optional.of(producto));
         when(detalleBoletaRepository.save(any(DetalleBoleta.class))).thenAnswer(inv -> inv.getArgument(0));
 
+        // El cliente envía solo ids y valores falsos de precio: el servicio debe ignorarlos y usar los de la base
+        Boleta soloIdBoleta = new Boleta();
+        soloIdBoleta.setId(1);
+        Producto soloIdProducto = new Producto();
+        soloIdProducto.setId(1);
+        detalle.setBoleta(soloIdBoleta);
+        detalle.setProducto(soloIdProducto);
+        detalle.setPrecioUnitario(new BigDecimal("1"));
+        detalle.setSubtotalLinea(new BigDecimal("1"));
+
         DetalleBoleta guardado = detalleBoletaService.guardarDetalle(detalle);
 
+        assertSame(boleta, guardado.getBoleta());
+        assertSame(producto, guardado.getProducto());
         assertEquals(0, new BigDecimal("15990").compareTo(guardado.getPrecioUnitario()));
         assertEquals(0, new BigDecimal("31980").compareTo(guardado.getSubtotalLinea()));
         assertEquals(8, producto.getStock());

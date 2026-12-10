@@ -1,6 +1,7 @@
 package com.michipanaderia.michipanaderia.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -62,10 +63,16 @@ class UsuarioServiceTest {
         when(passwordEncoder.encode("123456")).thenReturn("hash-bcrypt");
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(inv -> inv.getArgument(0));
 
+        // El cliente solo envía el id del rol; el servicio debe cargar el rol real desde la base
+        usuario.setRol(new Rol(2, null));
+
         Usuario guardado = usuarioService.guardarUsuario(usuario);
 
         assertEquals("hash-bcrypt", guardado.getPassword());
         assertNotEquals("123456", guardado.getPassword());
+        assertSame(rolCliente, guardado.getRol());
+        assertEquals("ROLE_CLIENTE", guardado.getRol().getNombre());
+        verify(passwordEncoder).encode("123456");
     }
 
     @Test
